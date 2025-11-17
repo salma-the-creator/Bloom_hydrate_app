@@ -1,46 +1,59 @@
 package com.example.bloom
 
+import android.app.DatePickerDialog
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
 import android.util.Log
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.GestureDetectorCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.bumptech.glide.Glide
 import com.example.bloom.R
-import com.example.bloom.util.TripleTapListener
+import com.example.bloom.data.local.database.DatabaseModule
+import com.example.bloom.data.local.datastore.SessionDataStore
+import com.example.bloom.data.repository.UserRepository
+import com.example.bloom.domain.model.User
+import com.example.bloom.util.PasswordHasher
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import java.util.Calendar
 
 class SignUpActivity : AppCompatActivity() {
 
     private lateinit var fullNameInput: EditText
     private lateinit var emailInput: EditText
     private lateinit var passwordInput: EditText
+    private lateinit var birthdayInput: EditText
     private lateinit var signupButton: View
     private lateinit var loginLink: View
     private lateinit var rootLayout: ViewGroup
     
-    private lateinit var gestureDetector: GestureDetectorCompat
+    private lateinit var userRepository: UserRepository
+    private lateinit var sessionDataStore: SessionDataStore
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        
+        // Initialize database and repositories
+        val database = DatabaseModule.getDatabase(this)
+        userRepository = UserRepository(database)
+        sessionDataStore = SessionDataStore(this)
         
         setupWindow()
         setContentView(R.layout.activity_signup)
         setupWindowInsets()
         initializeViews()
         setupClickListeners()
-        
-        // Attendre que la vue soit complètement chargée
-        window.decorView.post {
-            enableAutoFillShortcut()
-        }
+        setupBirthdayPicker()
     }
 
     private fun setupWindow() {
@@ -72,9 +85,14 @@ class SignUpActivity : AppCompatActivity() {
         fullNameInput = findViewById(R.id.full_name_input)
         emailInput = findViewById(R.id.email_input)
         passwordInput = findViewById(R.id.password_input)
+        birthdayInput = findViewById(R.id.birthday_input)
         signupButton = findViewById(R.id.signup_button)
         loginLink = findViewById(R.id.login_link)
         rootLayout = findViewById(R.id.signup_main)
+        
+        // Make birthday input non-editable (only via date picker)
+        birthdayInput.inputType = InputType.TYPE_NULL
+        birthdayInput.isFocusable = false
         
         // Load and animate articleGif like in blog
         val articleGif = findViewById<ImageView>(R.id.articleGif)
@@ -95,156 +113,6 @@ class SignUpActivity : AppCompatActivity() {
         }
 
         Log.d(TAG, "Views initialized successfully")
-    }
-    
-    private fun enableAutoFillShortcut() {
-        Log.d(TAG, "🔧 Setting up triple tap listeners using TripleTapListener...")
-        
-        // Create gesture detector
-        gestureDetector = GestureDetectorCompat(
-            this,
-            TripleTapListener(this) {
-                Log.d(TAG, "✅✅✅ TRIPLE TAP CONFIRMED! Auto-filling...")
-                autofillSignUpFields()
-            }
-        )
-        
-        // Create touch listener that forwards events to gesture detector
-        val touchListener = View.OnTouchListener { view, event ->
-            val handled = gestureDetector.onTouchEvent(event)
-            Log.d(TAG, "Touch event on ${view.javaClass.simpleName}: action=${event.action}, handled=$handled")
-            false // Always return false to allow other interactions
-        }
-        
-        // Try to attach to multiple views
-        val viewsToTry = listOf(
-            R.id.logo_section,
-            R.id.create_account_text,
-            R.id.signup_card,
-            R.id.signup_main
-        )
-        
-        var attachedCount = 0
-        viewsToTry.forEach { viewId ->
-            try {
-                val view = findViewById<View>(viewId)
-                if (view != null) {
-                    view.setOnTouchListener(touchListener)
-                    view.isClickable = true
-                    view.isFocusable = true
-                    attachedCount++
-                    Log.d(TAG, "✅ Attached listener to: ${resources.getResourceEntryName(viewId)}")
-                } else {
-                    Log.w(TAG, "⚠️ View not found: ${resources.getResourceEntryName(viewId)}")
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "❌ Error attaching to ${resources.getResourceEntryName(viewId)}: ${e.message}")
-            }
-        }
-        
-        // Try to find NestedScrollView if it exists
-        try {
-            val nestedScrollView = findViewById<androidx.core.widget.NestedScrollView>(R.id.nested_scroll_view)
-            if (nestedScrollView != null) {
-                nestedScrollView.setOnTouchListener(touchListener)
-                nestedScrollView.isClickable = true
-                nestedScrollView.isFocusable = true
-                attachedCount++
-                Log.d(TAG, "✅ Attached to NestedScrollView")
-            }
-        } catch (e: Exception) {
-            Log.d(TAG, "ℹ️ NestedScrollView not found, skipping")
-        }
-        
-        // Also attach to root view as fallback
-        try {
-            val rootView = window.decorView.rootView
-            rootView.setOnTouchListener(touchListener)
-            rootView.isClickable = true
-            rootView.isFocusable = true
-            attachedCount++
-            Log.d(TAG, "✅ Also attached to root view")
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Error attaching to root view: ${e.message}")
-        }
-        
-        Log.d(TAG, "✅ Triple tap listeners attached to $attachedCount views using TripleTapListener")
-    }
-
-    private fun autofillSignUpFields() {
-        try {
-            Log.d(TAG, "🚀 Starting autofill...")
-            
-            // Vérifier que les vues sont initialisées
-            if (!::fullNameInput.isInitialized || !::emailInput.isInitialized || !::passwordInput.isInitialized) {
-                Log.e(TAG, "❌ EditText not initialized!")
-                return
-            }
-            
-            Log.d(TAG, "📝 Setting text values directly...")
-            
-            // Remplir les champs directement - SANS changer inputType d'abord
-            fullNameInput.setText("Test User")
-            emailInput.setText("test@bloom.app")
-            passwordInput.setText("12345678")
-            
-            // Forcer la mise à jour du texte
-            fullNameInput.setSelection(fullNameInput.text.length)
-            emailInput.setSelection(emailInput.text.length)
-            passwordInput.setSelection(passwordInput.text.length)
-            
-            // Vérifier immédiatement les valeurs
-            val nameValue = fullNameInput.text.toString()
-            val emailValue = emailInput.text.toString()
-            val passwordValue = passwordInput.text.toString()
-            
-            Log.d(TAG, "📋 Values set - Name: '$nameValue', Email: '$emailValue', Password: '$passwordValue'")
-            
-            // Maintenant désactiver les suggestions APRÈS avoir rempli
-            disableAllSuggestions(fullNameInput)
-            disableAllSuggestions(emailInput)
-            disableAllSuggestions(passwordInput)
-            
-            // Try to find age_input if it exists
-            try {
-                val ageInput = findViewById<EditText>(R.id.age_input)
-                if (ageInput != null) {
-                    ageInput.setText("25")
-                    ageInput.setSelection(ageInput.text.length)
-                    disableAllSuggestions(ageInput)
-                    ageInput.clearFocus()
-                    Log.d(TAG, "✅ Age field filled: ${ageInput.text}")
-                }
-            } catch (e: Exception) {
-                Log.d(TAG, "ℹ️ Age field not found, skipping")
-            }
-            
-            // Forcer le refresh visuel
-            fullNameInput.invalidate()
-            emailInput.invalidate()
-            passwordInput.invalidate()
-            
-            // Clear focus to prevent keyboard from showing suggestions
-            fullNameInput.clearFocus()
-            emailInput.clearFocus()
-            passwordInput.clearFocus()
-            
-            // Hide keyboard
-            val imm = getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
-            imm.hideSoftInputFromWindow(fullNameInput.windowToken, 0)
-            imm.hideSoftInputFromWindow(emailInput.windowToken, 0)
-            imm.hideSoftInputFromWindow(passwordInput.windowToken, 0)
-            
-            // Vérifier les valeurs finales
-            val finalName = fullNameInput.text.toString()
-            val finalEmail = emailInput.text.toString()
-            val finalPassword = passwordInput.text.toString()
-            Log.d(TAG, "✅ Autofill complete! Name: '$finalName', Email: '$finalEmail', Password: '$finalPassword'")
-
-        } catch (e: Exception) {
-            Log.e(TAG, "❌ Error in autofill: ${e.message}", e)
-            e.printStackTrace()
-        }
     }
     
     private fun disableAllSuggestions(editText: EditText) {
@@ -268,6 +136,52 @@ class SignUpActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupBirthdayPicker() {
+        birthdayInput.setOnClickListener {
+            showDatePicker()
+        }
+    }
+    
+    private fun showDatePicker() {
+        val calendar = Calendar.getInstance()
+        val year = calendar.get(Calendar.YEAR)
+        val month = calendar.get(Calendar.MONTH)
+        val day = calendar.get(Calendar.DAY_OF_MONTH)
+        
+        // Set max date to today (can't select future dates)
+        val maxDate = calendar.timeInMillis
+        
+        // Set min date to 100 years ago
+        calendar.add(Calendar.YEAR, -100)
+        val minDate = calendar.timeInMillis
+        
+        val datePickerDialog = DatePickerDialog(
+            this,
+            { _, selectedYear, selectedMonth, selectedDay ->
+                val selectedCalendar = Calendar.getInstance()
+                selectedCalendar.set(selectedYear, selectedMonth, selectedDay)
+                val birthdayTimestamp = selectedCalendar.timeInMillis
+                
+                // Format: DD/MM/YYYY
+                val formattedDate = String.format(
+                    "%02d/%02d/%04d",
+                    selectedDay,
+                    selectedMonth + 1,
+                    selectedYear
+                )
+                birthdayInput.setText(formattedDate)
+                birthdayInput.tag = birthdayTimestamp // Store timestamp in tag
+            },
+            year,
+            month,
+            day
+        )
+        
+        datePickerDialog.datePicker.maxDate = maxDate
+        datePickerDialog.datePicker.minDate = minDate
+        datePickerDialog.show()
+    }
+    
     private fun setupClickListeners() {
         // Sign up button click listener
         signupButton.setOnClickListener {
@@ -284,39 +198,130 @@ class SignUpActivity : AppCompatActivity() {
         val fullName = fullNameInput.text.toString().trim()
         val email = emailInput.text.toString().trim()
         val password = passwordInput.text.toString().trim()
+        val birthdayTimestamp = birthdayInput.tag as? Long
 
+        // Validation
         when {
             fullName.isBlank() -> {
+                showError("Please enter your full name")
                 fullNameInput.requestFocus()
+                return
             }
             email.isBlank() -> {
+                showError("Please enter your email")
                 emailInput.requestFocus()
-            }
-            password.isBlank() -> {
-                passwordInput.requestFocus()
+                return
             }
             !android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches() -> {
+                showError("Please enter a valid email address")
                 emailInput.requestFocus()
+                return
+            }
+            password.isBlank() -> {
+                showError("Please enter a password")
+                passwordInput.requestFocus()
+                return
             }
             password.length < 6 -> {
+                showError("Password must be at least 6 characters")
                 passwordInput.requestFocus()
+                return
+            }
+            birthdayTimestamp == null -> {
+                showError("Please select your birthday")
+                birthdayInput.requestFocus()
+                return
+            }
+            !isAgeValid(birthdayTimestamp) -> {
+                showError("You must be at least 18 years old")
+                birthdayInput.requestFocus()
+                return
             }
             else -> {
-                // Perform sign up logic here
-                performSignUp(fullName, email, password)
+                // Perform sign up logic
+                performSignUp(fullName, email, password, birthdayTimestamp)
             }
         }
     }
+    
+    private fun isAgeValid(birthdayTimestamp: Long): Boolean {
+        val calendar = Calendar.getInstance()
+        val today = calendar.timeInMillis
+        
+        val ageInMillis = today - birthdayTimestamp
+        val ageInYears = ageInMillis / (1000L * 60 * 60 * 24 * 365)
+        
+        return ageInYears >= 18
+    }
+    
+    private fun showError(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
 
-    private fun performSignUp(fullName: String, email: String, password: String) {
-        Log.d(TAG, "Sign up attempt for: $email")
-        // TODO: Implement actual sign up logic (API call, registration, etc.)
-        // Navigate to UserInfoActivity to collect additional info, then MainNavigationActivity
-        val intent = Intent(this, UserInfoActivity::class.java)
-        intent.putExtra("email", email)
-        intent.putExtra("fullName", fullName)
-        startActivity(intent)
-        finish()
+    private fun performSignUp(fullName: String, email: String, password: String, birthdayTimestamp: Long) {
+        CoroutineScope(Dispatchers.IO).launch {
+            try {
+                // Check if email already exists
+                if (userRepository.emailExists(email)) {
+                    runOnUiThread {
+                        showError("Email already exists. Please use a different email or log in.")
+                        emailInput.requestFocus()
+                    }
+                    return@launch
+                }
+                
+                // Hash password
+                val passwordHash = PasswordHasher.hashPassword(password)
+                
+                // Calculate age from birthday
+                val calendar = Calendar.getInstance()
+                val birthdayCalendar = Calendar.getInstance().apply {
+                    timeInMillis = birthdayTimestamp
+                }
+                val age = calendar.get(Calendar.YEAR) - birthdayCalendar.get(Calendar.YEAR)
+                val ageAdjusted = if (calendar.get(Calendar.DAY_OF_YEAR) < birthdayCalendar.get(Calendar.DAY_OF_YEAR)) {
+                    age - 1
+                } else {
+                    age
+                }
+                
+                // Create user
+                val user = User(
+                    id = 0,
+                    name = fullName,
+                    email = email,
+                    passwordHash = passwordHash,
+                    birthday = birthdayTimestamp,
+                    age = ageAdjusted,
+                    height = null,
+                    weight = null,
+                    dailyGoal = 2000,
+                    level = 1,
+                    levelTitle = "Beginner",
+                    createdAt = System.currentTimeMillis()
+                )
+                
+                // Insert user into database
+                val userId = userRepository.insertUser(user)
+                
+                // Save session
+                sessionDataStore.saveSession(userId, email)
+                
+                Log.d(TAG, "User signed up successfully: $email (ID: $userId)")
+                
+                // Navigate to UserInfoActivity to collect additional info
+                runOnUiThread {
+                    val intent = Intent(this@SignUpActivity, UserInfoActivity::class.java)
+                    startActivity(intent)
+                    finish()
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Error during sign up: ${e.message}", e)
+                runOnUiThread {
+                    showError("An error occurred. Please try again.")
+                }
+            }
+        }
     }
 
     private fun handleLogin() {

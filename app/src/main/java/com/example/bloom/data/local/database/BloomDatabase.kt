@@ -15,7 +15,7 @@ import com.example.bloom.data.local.entity.WaterIntakeEntity
         WaterIntakeEntity::class,
         ReminderEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false
 )
 abstract class BloomDatabase : RoomDatabase() {

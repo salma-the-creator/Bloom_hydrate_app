@@ -132,12 +132,33 @@
                     android:inputType="textPassword|textNoSuggestions"
                     android:importantForAutofill="no"
                     android:autofillHints=""
+                    android:imeOptions="actionNext"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="#80FFFFFF"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="16dp" />
+
+                <!-- Birthday Input Field -->
+                <EditText
+                    android:id="@+id/birthday_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:minHeight="56dp"
+                    android:background="@drawable/input_field_background"
+                    android:hint="Birthday (DD/MM/YYYY)"
+                    android:inputType="date"
+                    android:importantForAutofill="no"
+                    android:autofillHints=""
                     android:imeOptions="actionDone"
                     android:paddingStart="20dp"
                     android:paddingEnd="20dp"
                     android:textColor="@color/white"
                     android:textColorHint="#80FFFFFF"
                     android:textSize="16sp"
+                    android:focusable="true"
+                    android:clickable="true"
                     android:layout_marginBottom="24dp" />
                 <!-- Sign Up Button -->
                 <FrameLayout

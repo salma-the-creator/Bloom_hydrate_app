@@ -9,6 +9,8 @@ data class UserEntity(
     val id: Long = 0,
     val name: String,
     val email: String,
+    val passwordHash: String, // Hashed password
+    val birthday: Long? = null, // Birthday timestamp (milliseconds)
     val age: Int? = null,
     val height: Int? = null, // en cm
     val weight: Int? = null, // en kg
@@ -17,5 +19,6 @@ data class UserEntity(
     val levelTitle: String = "Beginner",
     val createdAt: Long = System.currentTimeMillis()
 )
+
 
 

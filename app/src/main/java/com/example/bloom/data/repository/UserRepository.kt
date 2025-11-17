@@ -20,6 +20,18 @@ class UserRepository(private val database: BloomDatabase) {
         return userDao.getCurrentUserSuspend()?.toDomain()
     }
     
+    suspend fun getUserByEmail(email: String): User? {
+        return userDao.getUserByEmail(email)?.toDomain()
+    }
+    
+    suspend fun emailExists(email: String): Boolean {
+        return userDao.emailExists(email)
+    }
+    
+    suspend fun login(email: String, passwordHash: String): User? {
+        return userDao.login(email, passwordHash)?.toDomain()
+    }
+    
     suspend fun insertUser(user: User): Long {
         return userDao.insertUser(user.toEntity())
     }
@@ -40,5 +52,6 @@ class UserRepository(private val database: BloomDatabase) {
         userDao.deleteUser(user.toEntity())
     }
 }
+
 
 

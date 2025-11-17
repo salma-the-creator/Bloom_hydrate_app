@@ -8,12 +8,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.bloom.fragments.HomeFragment
+import com.example.bloom.dialogs.AiAssistantDialog
 
 class HomeActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         setupWindow()
         setContentView(R.layout.activity_fragment_container)
         setupWindowInsets()
@@ -49,4 +50,6 @@ class HomeActivity : AppCompatActivity() {
         }
     }
 }
+
+
 

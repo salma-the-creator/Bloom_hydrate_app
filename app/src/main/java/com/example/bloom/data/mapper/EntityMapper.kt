@@ -14,6 +14,8 @@ object EntityMapper {
             id = id,
             name = name,
             email = email,
+            passwordHash = passwordHash,
+            birthday = birthday,
             age = age,
             height = height,
             weight = weight,
@@ -29,6 +31,8 @@ object EntityMapper {
             id = id,
             name = name,
             email = email,
+            passwordHash = passwordHash,
+            birthday = birthday,
             age = age,
             height = height,
             weight = weight,
@@ -81,5 +85,6 @@ object EntityMapper {
         )
     }
 }
+
 
 

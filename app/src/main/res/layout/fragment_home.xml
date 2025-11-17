@@ -16,6 +16,58 @@
         android:paddingTop="60dp"
         android:paddingBottom="@dimen/margin_large">
 
+        <!-- Search Bar and AI Button Section -->
+        <LinearLayout
+            android:id="@+id/search_section"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="24dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Search Bar -->
+            <EditText
+                android:id="@+id/search_input"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/search_background"
+                android:hint="Search…"
+                android:textColor="@color/white"
+                android:textColorHint="#80FFFFFF"
+                android:textSize="16sp"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:inputType="text"
+                android:imeOptions="actionSearch"
+                android:fontFamily="sans-serif" />
+
+            <!-- AI Assistant Button -->
+            <FrameLayout
+                android:id="@+id/ai_button"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/logo_icon_background"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:elevation="4dp">
+
+                <ImageView
+                    android:id="@+id/ai_gif"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:padding="8dp" />
+
+            </FrameLayout>
+
+        </LinearLayout>
+
         <!-- Header Section -->
         <LinearLayout
             android:id="@+id/header_section"
@@ -23,7 +75,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:layout_marginBottom="32dp"
-            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/search_section"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
@@ -470,5 +522,7 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.core.widget.NestedScrollView>
+
+
 
 

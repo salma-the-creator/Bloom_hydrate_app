@@ -16,6 +16,7 @@ import com.example.bloom.data.repository.UserRepository
 import com.example.bloom.domain.model.User
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class UserInfoActivity : AppCompatActivity() {
@@ -154,48 +155,63 @@ class UserInfoActivity : AppCompatActivity() {
     private fun saveUserInfo(age: Int, height: Int, weight: Double, goal: Int) {
         Log.d(TAG, "Saving user info: age=$age, height=$height, weight=$weight, goal=$goal")
         
-        val fullName = intent.getStringExtra("fullName") ?: ""
-        val email = intent.getStringExtra("email") ?: ""
-        
-        if (fullName.isBlank() || email.isBlank()) {
-            Log.e(TAG, "Missing required sign up data")
-            // TODO: Show error message
-            return
-        }
-        
         val database = DatabaseModule.getDatabase(this)
         val userRepository = UserRepository(database)
         val sessionDataStore = SessionDataStore(this)
         
-        CoroutineScope(Dispatchers.Main).launch {
+        CoroutineScope(Dispatchers.IO).launch {
             try {
-                // Créer l'utilisateur
-                val user = User(
-                    id = 0,
-                    name = fullName,
-                    email = email,
+                // Récupérer l'utilisateur actuel depuis la session
+                val currentUserId = sessionDataStore.userId.first()
+                
+                if (currentUserId == null) {
+                    Log.e(TAG, "No user session found")
+                    runOnUiThread {
+                        // Navigate to login if no session
+                        val intent = Intent(this@UserInfoActivity, LoginActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish()
+                    }
+                    return@launch
+                }
+                
+                // Récupérer l'utilisateur depuis la base de données
+                val currentUser = userRepository.getCurrentUserSuspend()
+                
+                if (currentUser == null) {
+                    Log.e(TAG, "User not found in database")
+                    runOnUiThread {
+                        // Navigate to login if user not found
+                        val intent = Intent(this@UserInfoActivity, LoginActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        startActivity(intent)
+                        finish()
+                    }
+                    return@launch
+                }
+                
+                // Mettre à jour l'utilisateur avec les nouvelles informations
+                val updatedUser = currentUser.copy(
                     age = age,
                     height = height,
                     weight = weight.toInt(),
-                    dailyGoal = goal,
-                    level = 1,
-                    levelTitle = "Beginner",
-                    createdAt = System.currentTimeMillis()
+                    dailyGoal = goal
                 )
                 
-                // Enregistrer l'utilisateur dans Room
-                val userId = userRepository.insertUser(user)
-                Log.d(TAG, "User created with ID: $userId")
-                
-                // Sauvegarder la session dans DataStore
-                sessionDataStore.saveSession(userId, email)
-                Log.d(TAG, "Session saved for user: $userId, navigating to MainNavigationActivity")
+                // Mettre à jour l'utilisateur dans Room
+                userRepository.updateUser(updatedUser)
+                Log.d(TAG, "User updated with ID: ${updatedUser.id}")
                 
                 // Navigate to main screen
-                navigateToMain()
+                runOnUiThread {
+                    navigateToMain()
+                }
             } catch (e: Exception) {
                 Log.e(TAG, "Error saving user info: ${e.message}", e)
-                // TODO: Show error message to user
+                runOnUiThread {
+                    // TODO: Show error message to user
+                }
             }
         }
     }
