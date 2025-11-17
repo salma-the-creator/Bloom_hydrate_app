@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="@drawable/gradient_background">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/user_info_main"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp"
+        tools:context=".UserInfoActivity">
+
+        <!-- Logo Section -->
+        <LinearLayout
+            android:id="@+id/logo_section"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginTop="60dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Logo Icon -->
+            <View
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="@drawable/logo_icon_background"
+                android:layout_marginEnd="12dp"
+                android:elevation="4dp" />
+
+            <!-- Bloom Text -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Bloom"
+                android:textColor="@color/white"
+                android:textSize="32sp"
+                android:textStyle="bold"
+                android:fontFamily="sans-serif-medium" />
+
+        </LinearLayout>
+
+        <!-- User Info Card - Glassmorphism -->
+        <FrameLayout
+            android:id="@+id/user_info_card"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/screen_margin_horizontal"
+            android:layout_marginTop="40dp"
+            android:layout_marginEnd="@dimen/screen_margin_horizontal"
+            android:layout_marginBottom="@dimen/margin_xlarge"
+            android:background="@drawable/login_card_background"
+            android:elevation="12dp"
+            android:padding="@dimen/card_padding"
+            app:layout_constraintTop_toBottomOf="@+id/logo_section"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintWidth_max="500dp"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center_horizontal">
+
+                <!-- Welcome Text -->
+                <TextView
+                    android:id="@+id/welcome_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Complete Your Profile"
+                    android:textColor="@color/white"
+                    android:textSize="26sp"
+                    android:textStyle="normal"
+                    android:fontFamily="sans-serif"
+                    android:layout_marginBottom="8dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Tell us about yourself"
+                    android:textColor="@color/placeholder_text"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif"
+                    android:layout_marginBottom="32dp" />
+
+                <!-- Age Input Field -->
+                <EditText
+                    android:id="@+id/age_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/input_field_background"
+                    android:hint="Age (years)"
+                    android:inputType="number"
+                    android:paddingStart="@dimen/input_padding"
+                    android:paddingEnd="@dimen/input_padding"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/placeholder_text"
+                    android:textSize="@dimen/text_size_large"
+                    android:layout_marginBottom="@dimen/margin_medium" />
+
+                <!-- Height Input Field -->
+                <EditText
+                    android:id="@+id/height_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/input_field_background"
+                    android:hint="Height (cm)"
+                    android:inputType="number"
+                    android:paddingStart="@dimen/input_padding"
+                    android:paddingEnd="@dimen/input_padding"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/placeholder_text"
+                    android:textSize="@dimen/text_size_large"
+                    android:layout_marginBottom="@dimen/margin_medium" />
+
+                <!-- Weight Input Field -->
+                <EditText
+                    android:id="@+id/weight_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/input_field_background"
+                    android:hint="Weight (kg)"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="@dimen/input_padding"
+                    android:paddingEnd="@dimen/input_padding"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/placeholder_text"
+                    android:textSize="@dimen/text_size_large"
+                    android:layout_marginBottom="@dimen/margin_medium" />
+
+                <!-- Daily Goal Input Field -->
+                <EditText
+                    android:id="@+id/goal_input"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/input_height"
+                    android:background="@drawable/input_field_background"
+                    android:hint="Daily Water Goal (ml)"
+                    android:inputType="number"
+                    android:paddingStart="@dimen/input_padding"
+                    android:paddingEnd="@dimen/input_padding"
+                    android:paddingTop="12dp"
+                    android:paddingBottom="12dp"
+                    android:textColor="@color/white"
+                    android:textColorHint="@color/placeholder_text"
+                    android:textSize="@dimen/text_size_large"
+                    android:layout_marginBottom="@dimen/margin_large" />
+
+                <!-- Continue Button -->
+                <FrameLayout
+                    android:id="@+id/continue_button"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:minHeight="56dp"
+                    android:background="@drawable/login_button_background"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:elevation="6dp"
+                    android:layout_marginBottom="24dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:gravity="center"
+                        android:text="Continue"
+                        android:textColor="@color/login_button_text"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="sans-serif-medium" />
+
+                </FrameLayout>
+
+                <!-- Skip Link -->
+                <TextView
+                    android:id="@+id/skip_link"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Skip for now"
+                    android:textColor="@color/placeholder_text"
+                    android:textSize="14sp"
+                    android:fontFamily="sans-serif"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    android:padding="8dp" />
+
+            </LinearLayout>
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</androidx.core.widget.NestedScrollView>
+
+
+
+

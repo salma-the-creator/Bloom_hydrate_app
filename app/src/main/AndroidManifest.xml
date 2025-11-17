@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".BloomApplication"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@drawable/bloom_logo"
+        android:label="BLOOM"
+        android:roundIcon="@drawable/bloom_logo"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Bloom">
+        <activity
+            android:name=".SplashActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        
+        <activity
+            android:name=".LoginActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".SignUpActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".UserInfoActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".HomeActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".StatsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".AwardsActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".BlogActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".MainNavigationActivity"
+            android:exported="false" />
+        
+        <activity
+            android:name=".ArticleDetailActivity"
+            android:exported="false" />
+    </application>
+
+</manifest>

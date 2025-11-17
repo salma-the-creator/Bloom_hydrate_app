@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Dark Mode Gradient Colors (Teal to Dark Navy) -->
+    <color name="blue_gradient_start">#2D5F7A</color>
+    <color name="blue_gradient_end">#0A1F3D</color>
+
+    <!-- Glassmorphism Colors - More transparent for dark mode -->
+    <color name="glass_white">#30FFFFFF</color>
+    <color name="glass_light">#40FFFFFF</color>
+    <color name="glass_dark">#20FFFFFF</color>
+    <color name="glass_border">#50FFFFFF</color>
+
+    <!-- Text Colors -->
+    <color name="text_light">#E8F4FF</color>
+    <color name="text_glassy">#D0E8FF</color>
+    <color name="text_button">#E0F0FF</color>
+    
+    <!-- Login Screen Colors -->
+    <color name="input_background">#30FFFFFF</color>
+    <color name="placeholder_text">#B0FFFFFF</color>
+    <color name="login_button_bg">#FFFFFF</color>
+    <color name="login_button_text">#2D5F7A</color>
+    <color name="link_text">#87CEEB</color>
+    <color name="link_highlight">#5FB3FF</color>
+</resources>
+

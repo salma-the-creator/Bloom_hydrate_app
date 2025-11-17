@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Shadow layer for depth -->
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#30000000" />
+            <corners android:radius="48dp" />
+        </shape>
+    </item>
+    
+    <!-- Main glass layer with blur effect simulation -->
+    <item android:bottom="3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/glass_white" />
+            <corners android:radius="48dp" />
+            <stroke
+                android:width="1.5dp"
+                android:color="@color/glass_border" />
+        </shape>
+    </item>
+    
+    <!-- Top highlight for glass effect -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="linear"
+                android:angle="90"
+                android:startColor="#90FFFFFF"
+                android:centerColor="#30FFFFFF"
+                android:endColor="#00FFFFFF" />
+            <corners android:radius="48dp" />
+        </shape>
+    </item>
+    
+    <!-- Selection color overlay: White #FFFFFF at 5% opacity -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#0DFFFFFF" />
+            <corners android:radius="48dp" />
+        </shape>
+    </item>
+</layer-list>

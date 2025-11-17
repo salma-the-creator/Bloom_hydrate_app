@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Landscape orientation adjustments -->
+    <dimen name="logo_margin_top">32dp</dimen>
+    <dimen name="screen_margin_horizontal">32dp</dimen>
+    <dimen name="screen_margin_vertical">16dp</dimen>
+</resources>
+
+
