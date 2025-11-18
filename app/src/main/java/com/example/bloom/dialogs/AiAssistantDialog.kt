@@ -3,13 +3,12 @@ package com.example.bloom.dialogs
 import android.app.Dialog
 import android.os.Bundle
 import android.util.Log
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.Window
 import android.widget.EditText
 import android.widget.TextView
-import android.widget.Toast
 import androidx.fragment.app.DialogFragment
 import com.example.bloom.R
 import com.example.bloom.util.ApiKeyLoader
@@ -35,9 +34,22 @@ class AiAssistantDialog : DialogFragment() {
         }
     }
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setStyle(STYLE_NORMAL, R.style.FullScreenDialogStyle)
+    }
+
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val dialog = super.onCreateDialog(savedInstanceState)
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+        dialog.window?.apply {
+            setBackgroundDrawableResource(android.R.color.transparent)
+            setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            setDimAmount(0.5f)
+            setGravity(Gravity.CENTER)
+        }
         return dialog
     }
 
@@ -52,37 +64,46 @@ class AiAssistantDialog : DialogFragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        questionInput = view.findViewById(R.id.question_input)
-        aiResult = view.findViewById(R.id.ai_result)
-        aiResultScroll = view.findViewById(R.id.ai_result_scroll)
-        sendButton = view.findViewById(R.id.send_button)
-        closeButton = view.findViewById(R.id.close_button)
-        
-        // Initialize API client
-        val apiKey = ApiKeyLoader.loadApiKey()
-        if (apiKey != null) {
-            apiClient = OpenAIApiClient(apiKey)
-        } else {
-            Log.w("AiAssistantDialog", "OpenAI API key not found. AI feature will not work.")
-        }
-
-        sendButton.setOnClickListener {
-            val question = questionInput.text.toString().trim()
-            if (question.isNotEmpty()) {
-                sendQuestionToAI(question)
+        try {
+            questionInput = view.findViewById(R.id.question_input)
+            aiResult = view.findViewById(R.id.ai_result)
+            aiResultScroll = view.findViewById(R.id.ai_result_scroll)
+            sendButton = view.findViewById(R.id.send_button)
+            closeButton = view.findViewById(R.id.close_button)
+            
+            // Initialize API client
+            val apiKey = ApiKeyLoader.loadApiKey()
+            if (apiKey != null) {
+                apiClient = OpenAIApiClient(apiKey)
             } else {
-                Toast.makeText(requireContext(), "Please enter a question", Toast.LENGTH_SHORT).show()
+                Log.w("AiAssistantDialog", "OpenAI API key not found. AI feature will not work.")
             }
-        }
 
-        closeButton.setOnClickListener {
-            dismiss()
+            sendButton.setOnClickListener {
+                val question = questionInput.text.toString().trim()
+                if (question.isNotEmpty()) {
+                    sendQuestionToAI(question)
+                } else {
+                    Log.w("AiAssistantDialog", "Empty question submitted")
+                }
+            }
+
+            closeButton.setOnClickListener {
+                dismiss()
+            }
+        } catch (e: Exception) {
+            Log.e("AiAssistantDialog", "Error in onViewCreated: ${e.message}", e)
         }
     }
     
     private fun sendQuestionToAI(question: String) {
         if (apiClient == null) {
-            Toast.makeText(requireContext(), "API key not configured. Please add OPENAI_KEY to local.properties", Toast.LENGTH_LONG).show()
+            Log.e("AiAssistantDialog", "API key not configured. Please add OPENAI_KEY to local.properties")
+            return
+        }
+        
+        if (!::sendButton.isInitialized || !::aiResult.isInitialized || !::aiResultScroll.isInitialized) {
+            Log.e("AiAssistantDialog", "Views not initialized")
             return
         }
         
@@ -98,32 +119,34 @@ class AiAssistantDialog : DialogFragment() {
                     apiClient?.askQuestion(question)
                 }
                 
-                // Reset button state
-                sendButton.isEnabled = true
-                sendButton.text = "Send"
+                // Check if fragment is still attached
+                if (!isAdded || view == null) {
+                    Log.w("AiAssistantDialog", "Fragment not attached, skipping UI update")
+                    return@launch
+                }
                 
-                if (response != null) {
+                // Reset button state
+                if (::sendButton.isInitialized) {
+                    sendButton.isEnabled = true
+                    sendButton.text = "Send"
+                }
+                
+                if (response != null && ::aiResult.isInitialized && ::aiResultScroll.isInitialized) {
                     // Display response in the TextView
                     aiResult.text = response
                     aiResultScroll.visibility = View.VISIBLE
                 } else {
-                    Toast.makeText(requireContext(), "Failed to get response. Please try again.", Toast.LENGTH_SHORT).show()
+                    Log.e("AiAssistantDialog", "Failed to get response from AI")
                 }
             } catch (e: Exception) {
-                sendButton.isEnabled = true
-                sendButton.text = "Send"
+                if (isAdded && view != null && ::sendButton.isInitialized) {
+                    sendButton.isEnabled = true
+                    sendButton.text = "Send"
+                }
                 Log.e("AiAssistantDialog", "Error getting AI response: ${e.message}", e)
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
         }
     }
 
-    override fun onStart() {
-        super.onStart()
-        dialog?.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-    }
 }
 

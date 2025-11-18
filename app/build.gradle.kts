@@ -63,6 +63,10 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
+    implementation ("com.github.bumptech.glide:glide:4.16.0")
+    annotationProcessor ("com.github.bumptech.glide:compiler:4.16.0")
+
+
     // Firebase
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.firestore)

@@ -57,43 +57,59 @@ class HomeFragment : Fragment() {
     }
 
     private fun initializeViews(view: View) {
+        try {
+            // *** HYDRATION UI ***
+            progressBar = view.findViewById(R.id.progress_bar)
+            progressPercentage = view.findViewById(R.id.progress_percentage)
+            volumeDisplay = view.findViewById(R.id.volume_display)
+            remainingText = view.findViewById(R.id.remaining_text)
+            remainingText2 = view.findViewById(R.id.remaining_text2)
+            totalIntakeText = view.findViewById(R.id.total_intake_text)
+            add300mlButton = view.findViewById(R.id.add_300ml_button)
+            add500mlButton = view.findViewById(R.id.add_500ml_button)
 
-        // *** HYDRATION UI ***
-        progressBar = view.findViewById(R.id.progress_bar)
-        progressPercentage = view.findViewById(R.id.progress_percentage)
-        volumeDisplay = view.findViewById(R.id.volume_display)
-        remainingText = view.findViewById(R.id.remaining_text)
-        remainingText2 = view.findViewById(R.id.remaining_text2)
-        totalIntakeText = view.findViewById(R.id.total_intake_text)
-        add300mlButton = view.findViewById(R.id.add_300ml_button)
-        add500mlButton = view.findViewById(R.id.add_500ml_button)
+            // *** SEARCH + AI ***
+            searchBar = view.findViewById(R.id.search_input)
+            aiButton = view.findViewById(R.id.ai_button)
+            aiGif = view.findViewById(R.id.ai_gif)
 
-        // *** SEARCH + AI ***
-        searchBar = view.findViewById(R.id.search_input)
-        aiButton = view.findViewById(R.id.ai_button)
-        aiGif = view.findViewById(R.id.ai_gif)
+            // *** WATER GIF ***
+            waterGif = view.findViewById(R.id.articleGif)
 
-        // *** WATER GIF ***
-        waterGif = view.findViewById(R.id.articleGif)
+            // Load animated GIFs
+            try {
+                Glide.with(requireContext())
+                    .asGif()
+                    .load(R.drawable.water_anim)
+                    .into(waterGif)
 
-        // Load animated GIFs
-        Glide.with(requireContext())
-            .asGif()
-            .load(R.drawable.water_anim)
-            .into(waterGif)
+                // Load AI bot GIF with animation
+                Glide.with(requireContext())
+                    .asGif()
+                    .load(R.drawable.ai_bot)
+                    .into(aiGif)
+                
+                // Animate the GIF - exactly like ArticleAdapter
+                aiGif.animate()
+                    .alpha(1f)
+                    .scaleX(1.3f)
+                    .scaleY(1.3f)
+                    .setDuration(600)
+                    .start()
 
-        Glide.with(requireContext())
-            .asGif()
-            .load(R.drawable.water_anim)
-            .into(aiGif)
-
-        // Animation on water GIF
-        waterGif.animate()
-            .alpha(1f)
-            .scaleX(1.2f)
-            .scaleY(1.2f)
-            .setDuration(600)
-            .start()
+                // Animation on water GIF
+                waterGif.animate()
+                    .alpha(1f)
+                    .scaleX(1.2f)
+                    .scaleY(1.2f)
+                    .setDuration(600)
+                    .start()
+            } catch (e: Exception) {
+                Log.e(TAG, "Error loading GIFs: ${e.message}", e)
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "Error initializing views: ${e.message}", e)
+        }
     }
 
 
@@ -109,8 +125,12 @@ class HomeFragment : Fragment() {
 
         // AI Button → Open AI Assistant
         aiButton.setOnClickListener {
-            val dialog = AiAssistantDialog.newInstance()
-            dialog.show(parentFragmentManager, "AiAssistantDialog")
+            try {
+                val dialog = AiAssistantDialog.newInstance()
+                dialog.show(childFragmentManager, "AiAssistantDialog")
+            } catch (e: Exception) {
+                Log.e(TAG, "Error showing AI dialog: ${e.message}", e)
+            }
         }
     }
 

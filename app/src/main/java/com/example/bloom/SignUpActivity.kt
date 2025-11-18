@@ -10,7 +10,6 @@ import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.EditText
 import android.widget.ImageView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -267,7 +266,7 @@ class SignUpActivity : AppCompatActivity() {
     }
     
     private fun showError(message: String) {
-        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+        Log.e(TAG, message)
     }
 
     private fun performSignUp(fullName: String, email: String, password: String, birthdayTimestamp: Long) {
@@ -348,7 +347,6 @@ class SignUpActivity : AppCompatActivity() {
             runOnUiThread {
                 Log.d(TAG, "Triple tap detected! Autofilling fields...")
                 autofillSignUpFields()
-                Toast.makeText(this@SignUpActivity, "Fields autofilled!", Toast.LENGTH_SHORT).show()
             }
         }
         Log.d(TAG, "Triple tap listener created")

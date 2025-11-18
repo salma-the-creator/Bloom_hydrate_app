@@ -51,7 +51,7 @@
                 android:id="@+id/ai_button"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
-                android:background="@drawable/logo_icon_background"
+                
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
@@ -522,7 +522,3 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </androidx.core.widget.NestedScrollView>
-
-
-
-

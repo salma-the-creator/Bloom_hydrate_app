@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="60dp"
+    android:viewportWidth="60"
+    android:viewportHeight="60">
+    
+    <!-- Bottle body (spherical container) -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M30,5 C35,5 40,8 40,15 L40,50 C40,52 38,54 36,54 L24,54 C22,54 20,52 20,50 L20,15 C20,8 25,5 30,5 Z"/>
+    
+    <!-- Bottle neck -->
+    <path
+        android:fillColor="#80FFFFFF"
+        android:pathData="M28,5 L28,2 L32,2 L32,5 Z"/>
+    
+    <!-- Water liquid (blue with wave) -->
+    <path
+        android:fillColor="#4A90E2"
+        android:pathData="M20,35 Q25,30 30,32 T40,35 L40,50 L20,50 Z"/>
+    
+    <!-- Water wave detail -->
+    <path
+        android:fillColor="#6BB3FF"
+        android:pathData="M20,38 Q25,33 30,35 T40,38 L40,42 L20,42 Z"/>
+    
+    <!-- Highlight on bottle -->
+    <path
+        android:fillColor="#B0FFFFFF"
+        android:pathData="M25,10 Q30,8 35,10 L35,20 L25,20 Z"/>
+    
+    <!-- Reflection -->
+    <path
+        android:fillColor="#40FFFFFF"
+        android:pathData="M22,12 L28,10 L28,18 L22,20 Z"/>
+</vector>
