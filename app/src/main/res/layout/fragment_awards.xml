@@ -35,13 +35,13 @@
 
                 <TextView
                     android:id="@+id/title_text"
-                    android:layout_width="wrap_content"
+                    android:layout_width="400dp"
                     android:layout_height="wrap_content"
-                    android:text="@string/your_awards"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="your historical"
                     android:textColor="@color/white"
                     android:textSize="28sp"
-                    android:textStyle="bold"
-                    android:fontFamily="sans-serif-medium" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/level_text"
@@ -133,6 +133,32 @@
 
         </FrameLayout>
 
+        <!-- History Section Header -->
+        <TextView
+            android:id="@+id/history_header"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Historique"
+            android:textColor="@color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginBottom="16dp"
+            app:layout_constraintTop_toBottomOf="@+id/main_award_card"
+            app:layout_constraintStart_toStartOf="parent" />
+
+        <!-- History RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/history_recycler"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:clipToPadding="false"
+            android:paddingBottom="8dp"
+            app:layout_constraintTop_toBottomOf="@+id/history_header"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
         <!-- Milestones Section Header -->
         <TextView
             android:id="@+id/milestones_header"
@@ -144,7 +170,8 @@
             android:textStyle="bold"
             android:fontFamily="sans-serif-medium"
             android:layout_marginBottom="20dp"
-            app:layout_constraintTop_toBottomOf="@+id/main_award_card"
+            android:visibility="gone"
+            app:layout_constraintTop_toBottomOf="@+id/history_recycler"
             app:layout_constraintStart_toStartOf="parent" />
 
         <!-- Milestones List -->
@@ -153,6 +180,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:orientation="vertical"
+            android:visibility="gone"
             app:layout_constraintTop_toBottomOf="@+id/milestones_header"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">

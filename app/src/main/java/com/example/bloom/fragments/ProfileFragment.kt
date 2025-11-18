@@ -1,5 +1,6 @@
 package com.example.bloom.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.util.Log
 import android.view.LayoutInflater
@@ -13,12 +14,16 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
+import com.example.bloom.LoginActivity
 import com.example.bloom.R
 import com.example.bloom.data.local.database.DatabaseModule
+import com.example.bloom.data.local.datastore.SessionDataStore
 import com.example.bloom.dialogs.EditProfileDialog
 import com.example.bloom.presentation.viewmodel.ProfileViewModel
 import com.example.bloom.presentation.viewmodel.ViewModelFactory
 import com.example.bloom.util.ThemeManager
+import kotlinx.coroutines.launch
 
 class ProfileFragment : Fragment() {
 
@@ -52,9 +57,14 @@ class ProfileFragment : Fragment() {
     
     private lateinit var darkModeSwitch: SwitchCompat
     private lateinit var darkModeButton: View
+    private lateinit var logoutButton: View
 
     private val viewModel: ProfileViewModel by viewModels {
         ViewModelFactory(DatabaseModule.getDatabase(requireContext()))
+    }
+    
+    private val sessionDataStore by lazy {
+        SessionDataStore(requireContext())
     }
 
     override fun onCreateView(
@@ -104,6 +114,7 @@ class ProfileFragment : Fragment() {
         
         darkModeSwitch = view.findViewById(R.id.dark_mode_switch)
         darkModeButton = view.findViewById(R.id.dark_mode_button)
+        logoutButton = view.findViewById(R.id.logout_button)
 
         Log.d(TAG, "Views initialized successfully")
     }
@@ -127,6 +138,32 @@ class ProfileFragment : Fragment() {
         // Dark mode button click (toggle switch)
         darkModeButton.setOnClickListener {
             darkModeSwitch.isChecked = !darkModeSwitch.isChecked
+        }
+        
+        // Logout button click
+        logoutButton.setOnClickListener {
+            handleLogout()
+        }
+    }
+    
+    private fun handleLogout() {
+        lifecycleScope.launch {
+            try {
+                // Clear session
+                sessionDataStore.clearSession()
+                
+                // Navigate to LoginActivity
+                val intent = Intent(requireContext(), LoginActivity::class.java)
+                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                startActivity(intent)
+                
+                // Finish current activity
+                activity?.finish()
+                
+                Log.d(TAG, "User logged out successfully")
+            } catch (e: Exception) {
+                Log.e(TAG, "Error during logout: ${e.message}", e)
+            }
         }
     }
 

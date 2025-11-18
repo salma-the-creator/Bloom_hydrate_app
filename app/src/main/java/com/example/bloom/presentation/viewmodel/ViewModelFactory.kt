@@ -27,6 +27,9 @@ class ViewModelFactory(
             modelClass.isAssignableFrom(ProfileViewModel::class.java) -> {
                 ProfileViewModel(userRepository, waterIntakeRepository) as T
             }
+            modelClass.isAssignableFrom(AwardsViewModel::class.java) -> {
+                AwardsViewModel(userRepository, waterIntakeRepository) as T
+            }
             else -> throw IllegalArgumentException("Unknown ViewModel class: ${modelClass.name}")
         }
     }

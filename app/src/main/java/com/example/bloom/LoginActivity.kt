@@ -17,6 +17,7 @@ import com.example.bloom.data.local.database.DatabaseModule
 import com.example.bloom.data.local.datastore.SessionDataStore
 import com.example.bloom.data.repository.UserRepository
 import com.example.bloom.util.PasswordHasher
+import com.example.bloom.util.TripleTapListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -44,6 +45,7 @@ class LoginActivity : AppCompatActivity() {
 
         initializeViews()
         setupClickListeners()
+        setupTripleTapDevShortcut()
     }
 
     private fun setupWindow() {
@@ -91,6 +93,20 @@ class LoginActivity : AppCompatActivity() {
 
         editText.imeOptions =
             android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
+    }
+    
+    private fun setupTripleTapDevShortcut() {
+        val rootView = findViewById<View>(R.id.login_main)
+        val tripleTapListener = TripleTapListener(this) {
+            autofillLogin()
+        }
+        rootView.setOnTouchListener(tripleTapListener.createMultiTouchListener())
+    }
+    
+    private fun autofillLogin() {
+        emailInput.setText("test@example.com")
+        passwordInput.setText("test123")
+        Log.d(TAG, "Login fields autofilled with test values")
     }
 
     private fun setupClickListeners() {

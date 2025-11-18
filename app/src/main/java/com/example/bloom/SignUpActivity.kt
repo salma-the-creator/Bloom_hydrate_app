@@ -22,6 +22,7 @@ import com.example.bloom.data.local.datastore.SessionDataStore
 import com.example.bloom.data.repository.UserRepository
 import com.example.bloom.domain.model.User
 import com.example.bloom.util.PasswordHasher
+import com.example.bloom.util.TripleTapListener
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -54,6 +55,7 @@ class SignUpActivity : AppCompatActivity() {
         initializeViews()
         setupClickListeners()
         setupBirthdayPicker()
+        setupTripleTapDevShortcut()
     }
 
     private fun setupWindow() {
@@ -93,6 +95,11 @@ class SignUpActivity : AppCompatActivity() {
         // Make birthday input non-editable (only via date picker)
         birthdayInput.inputType = InputType.TYPE_NULL
         birthdayInput.isFocusable = false
+        
+        // Disable autofill for all inputs
+        disableAllSuggestions(fullNameInput)
+        disableAllSuggestions(emailInput)
+        disableAllSuggestions(passwordInput)
         
         // Load and animate articleGif like in blog
         val articleGif = findViewById<ImageView>(R.id.articleGif)
@@ -330,7 +337,36 @@ class SignUpActivity : AppCompatActivity() {
         startActivity(intent)
         finish()
     }
-
+    
+    private fun setupTripleTapDevShortcut() {
+        val rootView = findViewById<View>(R.id.signup_main)
+        val tripleTapListener = TripleTapListener(this) {
+            autofillSignUpFields()
+        }
+        rootView.setOnTouchListener(tripleTapListener.createMultiTouchListener())
+    }
+    
+    private fun autofillSignUpFields() {
+        fullNameInput.setText("Test User")
+        emailInput.setText("test@example.com")
+        passwordInput.setText("test123")
+        
+        // Set birthday to 25 years ago (valid age >= 18)
+        val calendar = Calendar.getInstance()
+        calendar.add(Calendar.YEAR, -25)
+        val birthdayTimestamp = calendar.timeInMillis
+        
+        val formattedDate = String.format(
+            "%02d/%02d/%04d",
+            calendar.get(Calendar.DAY_OF_MONTH),
+            calendar.get(Calendar.MONTH) + 1,
+            calendar.get(Calendar.YEAR)
+        )
+        birthdayInput.setText(formattedDate)
+        birthdayInput.tag = birthdayTimestamp
+        
+        Log.d(TAG, "Sign up fields autofilled with test values")
+    }
 
     companion object {
         private const val TAG = "SignUpActivity"

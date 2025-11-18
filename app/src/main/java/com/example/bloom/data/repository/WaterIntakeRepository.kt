@@ -52,6 +52,14 @@ class WaterIntakeRepository(private val database: BloomDatabase) {
         return waterIntakeDao.getTotalIntake(userId) ?: 0
     }
     
+    suspend fun getRecentIntakes(userId: Long, limit: Int = 100): List<WaterIntake> {
+        return waterIntakeDao.getRecentIntakes(userId, limit).map { it.toDomain() }
+    }
+    
+    suspend fun getAllIntakes(userId: Long): List<WaterIntake> {
+        return waterIntakeDao.getAllIntakes(userId).map { it.toDomain() }
+    }
+    
     suspend fun deleteIntake(intake: WaterIntake) {
         waterIntakeDao.deleteIntake(intake.toEntity())
     }

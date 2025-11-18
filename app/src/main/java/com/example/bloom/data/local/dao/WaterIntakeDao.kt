@@ -40,6 +40,12 @@ interface WaterIntakeDao {
     @Query("SELECT SUM(amount) FROM water_intakes WHERE userId = :userId")
     suspend fun getTotalIntake(userId: Long): Int?
     
+    @Query("SELECT * FROM water_intakes WHERE userId = :userId ORDER BY timestamp DESC LIMIT :limit")
+    suspend fun getRecentIntakes(userId: Long, limit: Int = 100): List<WaterIntakeEntity>
+    
+    @Query("SELECT * FROM water_intakes WHERE userId = :userId ORDER BY timestamp DESC")
+    suspend fun getAllIntakes(userId: Long): List<WaterIntakeEntity>
+    
     @Delete
     suspend fun deleteIntake(intake: WaterIntakeEntity)
     
