@@ -30,6 +30,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var signupLink: View
     private lateinit var userRepository: UserRepository
     private lateinit var sessionDataStore: SessionDataStore
+    private var tripleTapListener: TripleTapListener? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +46,11 @@ class LoginActivity : AppCompatActivity() {
 
         initializeViews()
         setupClickListeners()
-        setupTripleTapDevShortcut()
+        
+        // Setup triple tap after views are initialized
+        findViewById<View>(android.R.id.content).post {
+            setupTripleTapDevShortcut()
+        }
     }
 
     private fun setupWindow() {
@@ -96,11 +101,28 @@ class LoginActivity : AppCompatActivity() {
     }
     
     private fun setupTripleTapDevShortcut() {
-        val rootView = findViewById<View>(R.id.login_main)
-        val tripleTapListener = TripleTapListener(this) {
-            autofillLogin()
+        tripleTapListener = TripleTapListener(this) {
+            runOnUiThread {
+                Log.d(TAG, "Triple tap detected! Autofilling fields...")
+                autofillLogin()
+                Toast.makeText(this@LoginActivity, "Fields autofilled!", Toast.LENGTH_SHORT).show()
+            }
         }
-        rootView.setOnTouchListener(tripleTapListener.createMultiTouchListener())
+        Log.d(TAG, "Triple tap listener created")
+    }
+    
+    override fun dispatchTouchEvent(ev: android.view.MotionEvent?): Boolean {
+        ev?.let { event ->
+            tripleTapListener?.let { listener ->
+                val touchListener = listener.createMultiTouchListener()
+                val view = window.decorView.rootView
+                val consumed = touchListener.onTouch(view, event)
+                if (consumed) {
+                    return true
+                }
+            }
+        }
+        return super.dispatchTouchEvent(ev)
     }
     
     private fun autofillLogin() {
