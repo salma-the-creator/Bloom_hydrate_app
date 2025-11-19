@@ -33,6 +33,7 @@ class HomeFragment : Fragment() {
     private lateinit var searchBar: EditText
     private lateinit var aiButton: View
     private lateinit var aiGif: ImageView
+    private lateinit var waterQualityButton: View
 
     private lateinit var waterGif: ImageView
 
@@ -72,6 +73,9 @@ class HomeFragment : Fragment() {
             searchBar = view.findViewById(R.id.search_input)
             aiButton = view.findViewById(R.id.ai_button)
             aiGif = view.findViewById(R.id.ai_gif)
+
+            // *** WATER QUALITY BUTTON ***
+            waterQualityButton = view.findViewById(R.id.water_quality_button)
 
             // *** WATER GIF ***
             waterGif = view.findViewById(R.id.articleGif)
@@ -130,6 +134,16 @@ class HomeFragment : Fragment() {
                 dialog.show(childFragmentManager, "AiAssistantDialog")
             } catch (e: Exception) {
                 Log.e(TAG, "Error showing AI dialog: ${e.message}", e)
+            }
+        }
+
+        // Water Quality Button → Open Water Quality Activity
+        waterQualityButton.setOnClickListener {
+            try {
+                val intent = android.content.Intent(requireContext(), com.example.bloom.WaterQualityActivity::class.java)
+                startActivity(intent)
+            } catch (e: Exception) {
+                Log.e(TAG, "Error opening Water Quality Activity: ${e.message}", e)
             }
         }
     }

@@ -51,6 +51,7 @@ android {
     kotlinOptions {
         jvmTarget = "11"
     }
+
 }
 
 dependencies {
@@ -97,6 +98,18 @@ dependencies {
 
     // OkHttp
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+
+    // CameraX
+    val cameraxVersion = "1.3.3"
+    implementation("androidx.camera:camera-core:$cameraxVersion")
+    implementation("androidx.camera:camera-camera2:$cameraxVersion")
+    implementation("androidx.camera:camera-lifecycle:$cameraxVersion")
+    implementation("androidx.camera:camera-view:$cameraxVersion")
+    
+    // Concurrent futures pour ListenableFuture
+    implementation("androidx.concurrent:concurrent-futures:1.1.0")
+    // Guava pour ListenableFuture (requis par CameraX)
+    implementation("com.google.guava:guava:31.1-android")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
