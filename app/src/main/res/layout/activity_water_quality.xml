@@ -38,18 +38,18 @@
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:src="@android:drawable/ic_menu_revert"
                     android:tint="@color/white"
-                    android:contentDescription="Retour" />
+                    android:contentDescription="@string/cancel" />
 
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Analyse d'Eau"
-                    android:textColor="@color/white"
-                    android:textSize="24sp"
-                    android:textStyle="bold"
-                    android:layout_marginStart="16dp"
-                    android:fontFamily="sans-serif-medium" />
+                            <TextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/water_quality_analysis"
+                                android:textColor="@color/white"
+                                android:textSize="24sp"
+                                android:textStyle="bold"
+                                android:layout_marginStart="16dp"
+                                android:fontFamily="sans-serif-medium" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/photoCountCard"
@@ -165,7 +165,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Placez le verre d'eau au centre de l'écran"
+                                android:text="@string/place_water_glass_center"
                                 android:textColor="#2E7D32"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -230,7 +230,7 @@
                             android:id="@+id/qualityText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Bonne"
+                            android:text="@string/quality_good"
                             android:textSize="36sp"
                             android:textStyle="bold"
                             android:layout_marginBottom="12dp" />
@@ -240,7 +240,7 @@
                             android:id="@+id/confidenceText"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Confiance: 85%"
+                            android:text="@string/confidence"
                             android:textSize="16sp"
                             android:textColor="#666666"
                             android:layout_marginBottom="20dp" />
@@ -283,7 +283,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="📊 Mesures"
+                            android:text="@string/measures"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#1A1A1A"
@@ -325,7 +325,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Turbidité"
+                                        android:text="@string/turbidity"
                                         android:textSize="11sp"
                                         android:textColor="#666666"
                                         android:layout_marginBottom="4dp" />
@@ -368,7 +368,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Teinte"
+                                        android:text="@string/hue"
                                         android:textSize="11sp"
                                         android:textColor="#666666"
                                         android:layout_marginBottom="4dp" />
@@ -411,7 +411,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Opacité"
+                                        android:text="@string/opacity"
                                         android:textSize="11sp"
                                         android:textColor="#666666"
                                         android:layout_marginBottom="4dp" />
@@ -454,7 +454,7 @@
                                     <TextView
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
-                                        android:text="Particules"
+                                        android:text="@string/particles"
                                         android:textSize="11sp"
                                         android:textColor="#666666"
                                         android:layout_marginBottom="4dp" />
@@ -493,7 +493,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="📈 Histogramme couleur"
+                            android:text="@string/color_histogram"
                             android:textSize="20sp"
                             android:textStyle="bold"
                             android:textColor="#1A1A1A"
@@ -541,7 +541,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Conseils"
+                                android:text="@string/advice"
                                 android:textSize="20sp"
                                 android:textStyle="bold"
                                 android:textColor="#1A1A1A" />
@@ -591,7 +591,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Avertissement"
+                                android:text="@string/warning"
                                 android:textSize="16sp"
                                 android:textStyle="bold"
                                 android:textColor="#F57F17" />
@@ -600,7 +600,7 @@
                         <TextView
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Cette estimation est basée uniquement sur l'analyse visuelle. Elle ne remplace pas une analyse de laboratoire professionnelle. Les contaminants chimiques et pathogènes invisibles ne peuvent pas être détectés par cette méthode."
+                            android:text="@string/warning_message"
                             android:textSize="13sp"
                             android:textColor="#F57F17"
                             android:lineSpacingExtra="4dp" />
@@ -615,7 +615,7 @@
         android:id="@+id/captureButton"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="📷 Capturer"
+        android:text="@string/capture_photo"
         android:layout_margin="20dp"
         app:icon="@android:drawable/ic_menu_camera"
         app:iconTint="@color/white"
@@ -628,7 +628,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
-        android:contentDescription="Analyser"
+        android:contentDescription="@string/analyze"
         app:srcCompat="@android:drawable/ic_menu_edit"
         app:layout_anchor="@id/cameraCard"
         app:layout_anchorGravity="bottom|end"
@@ -640,7 +640,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
-        android:contentDescription="Calibrer"
+        android:contentDescription="@string/calibrate"
         app:srcCompat="@android:drawable/ic_menu_manage"
         app:layout_anchor="@id/cameraCard"
         app:layout_anchorGravity="top|end"
@@ -683,7 +683,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Analyse en cours..."
+                    android:text="@string/analyzing"
                     android:textColor="#1A1A1A"
                     android:textSize="16sp"
                     android:textStyle="bold" />

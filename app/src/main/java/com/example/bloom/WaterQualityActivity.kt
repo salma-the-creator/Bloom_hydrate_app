@@ -64,7 +64,7 @@ class WaterQualityActivity : AppCompatActivity() {
     private val capturedImages = mutableListOf<Bitmap>()
     private val maxPhotos = 3
 
-    private val analyzer = WaterQualityAnalyzer()
+    private val analyzer = WaterQualityAnalyzer(this)
 
     private val requestPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -74,7 +74,7 @@ class WaterQualityActivity : AppCompatActivity() {
         } else {
             Toast.makeText(
                 this,
-                "Permission caméra requise pour utiliser cette fonctionnalité",
+                getString(R.string.camera_permission_required),
                 Toast.LENGTH_LONG
             ).show()
             finish()
@@ -176,7 +176,7 @@ class WaterQualityActivity : AppCompatActivity() {
                     imageCapture
                 )
             } catch (e: Exception) {
-                Toast.makeText(this, "Erreur lors de l'initialisation de la caméra", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.camera_init_error), Toast.LENGTH_SHORT).show()
             }
         }, ContextCompat.getMainExecutor(this))
     }
@@ -187,7 +187,7 @@ class WaterQualityActivity : AppCompatActivity() {
         if (capturedImages.size >= maxPhotos) {
             Toast.makeText(
                 this,
-                "Maximum de $maxPhotos photos atteint. Cliquez sur 'Analyser' pour voir les résultats.",
+                getString(R.string.max_photos_reached, maxPhotos),
                 Toast.LENGTH_SHORT
             ).show()
             return
@@ -224,7 +224,7 @@ class WaterQualityActivity : AppCompatActivity() {
                 override fun onError(exception: ImageCaptureException) {
                     Toast.makeText(
                         this@WaterQualityActivity,
-                        "Erreur lors de la capture: ${exception.message}",
+                        getString(R.string.capture_error, exception.message ?: ""),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -276,7 +276,7 @@ class WaterQualityActivity : AppCompatActivity() {
 
     private fun analyzeImages() {
         if (capturedImages.isEmpty()) {
-            Toast.makeText(this, "Aucune image à analyser", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.no_images_to_analyze), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -312,7 +312,12 @@ class WaterQualityActivity : AppCompatActivity() {
         instructionCard?.visibility = View.GONE
 
         // Qualité
-        qualityText.text = result.quality.name
+        val qualityStringRes = when (result.quality) {
+            WaterQualityAnalyzer.QualityLevel.Bonne -> R.string.quality_good
+            WaterQualityAnalyzer.QualityLevel.Moyenne -> R.string.quality_average
+            WaterQualityAnalyzer.QualityLevel.Mauvaise -> R.string.quality_poor
+        }
+        qualityText.text = getString(qualityStringRes)
         val qualityColor = when (result.quality) {
             WaterQualityAnalyzer.QualityLevel.Bonne -> "#4CAF50"
             WaterQualityAnalyzer.QualityLevel.Moyenne -> "#FF9800"
@@ -330,7 +335,7 @@ class WaterQualityActivity : AppCompatActivity() {
         qualityIcon.setImageResource(iconRes)
         qualityIcon.setColorFilter(android.graphics.Color.parseColor(qualityColor))
 
-        confidenceText.text = "Confiance: ${result.confidence}%"
+        confidenceText.text = getString(R.string.confidence, result.confidence)
         confidenceProgress.progress = result.confidence
         
         // Mettre à jour la couleur de la barre de progression
@@ -420,7 +425,7 @@ class WaterQualityActivity : AppCompatActivity() {
                         withContext(Dispatchers.Main) {
                             Toast.makeText(
                                 this@WaterQualityActivity,
-                                "Calibration effectuée avec succès",
+                                getString(R.string.calibration_success),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
@@ -430,7 +435,7 @@ class WaterQualityActivity : AppCompatActivity() {
                 override fun onError(exception: ImageCaptureException) {
                     Toast.makeText(
                         this@WaterQualityActivity,
-                        "Erreur lors de la calibration: ${exception.message}",
+                        getString(R.string.calibration_error, exception.message ?: ""),
                         Toast.LENGTH_SHORT
                     ).show()
                 }
@@ -439,13 +444,13 @@ class WaterQualityActivity : AppCompatActivity() {
     }
 
     private fun updatePhotoCount() {
-        photoCountText.text = "${capturedImages.size}/$maxPhotos"
+        photoCountText.text = getString(R.string.photo_count, capturedImages.size, maxPhotos)
         val instructionCard = findViewById<com.google.android.material.card.MaterialCardView>(R.id.instructionCard)
         if (capturedImages.size >= maxPhotos) {
-            instructionText.text = "Maximum atteint. Cliquez sur Analyser"
+            instructionText.text = getString(R.string.max_reached_analyze)
             instructionCard?.visibility = View.VISIBLE
         } else if (capturedImages.size > 0) {
-            instructionText.text = "Photo ${capturedImages.size}/$maxPhotos capturée"
+            instructionText.text = getString(R.string.photo_captured, capturedImages.size, maxPhotos)
             instructionCard?.visibility = View.VISIBLE
         } else {
             instructionCard?.visibility = View.VISIBLE

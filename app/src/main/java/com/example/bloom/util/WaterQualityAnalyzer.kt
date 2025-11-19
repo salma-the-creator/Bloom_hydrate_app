@@ -1,5 +1,6 @@
 package com.example.bloom.util
 
+import android.content.Context
 import android.graphics.Bitmap
 import org.json.JSONObject
 import kotlin.math.*
@@ -8,7 +9,7 @@ import kotlin.math.*
  * Analyseur de qualité d'eau qui combine plusieurs mesures heuristiques
  * pour classifier l'eau en 3 niveaux : Bonne / Moyenne / Mauvaise
  */
-class WaterQualityAnalyzer {
+class WaterQualityAnalyzer(private val context: Context? = null) {
 
     /**
      * Résultat de l'analyse de qualité d'eau
@@ -153,28 +154,46 @@ class WaterQualityAnalyzer {
         hueShift: Double,
         opacity: Double
     ): String {
-        return when (quality) {
-            QualityLevel.Bonne -> {
-                "L'eau semble de bonne qualité visuellement. " +
-                "Cependant, cette estimation ne remplace pas une analyse de laboratoire. " +
-                "En cas de doute, faites analyser l'eau par un professionnel."
+        val ctx = context
+        return if (ctx != null) {
+            // Utiliser les ressources de traduction
+            when (quality) {
+                QualityLevel.Bonne -> ctx.getString(com.example.bloom.R.string.advice_good)
+                QualityLevel.Moyenne -> {
+                    val issues = mutableListOf<String>()
+                    if (turbidity > 30) issues.add(ctx.getString(com.example.bloom.R.string.turbidity_moderate))
+                    if (hueShift > 30) issues.add(ctx.getString(com.example.bloom.R.string.abnormal_color))
+                    if (opacity > 30) issues.add(ctx.getString(com.example.bloom.R.string.high_opacity))
+                    
+                    ctx.getString(com.example.bloom.R.string.advice_average, issues.joinToString(", "))
+                }
+                QualityLevel.Mauvaise -> ctx.getString(com.example.bloom.R.string.advice_poor)
             }
-            QualityLevel.Moyenne -> {
-                val issues = mutableListOf<String>()
-                if (turbidity > 30) issues.add("turbidité modérée")
-                if (hueShift > 30) issues.add("couleur anormale")
-                if (opacity > 30) issues.add("opacité élevée")
-                
-                "L'eau présente des signes de qualité moyenne. " +
-                "Détecté: ${issues.joinToString(", ")}. " +
-                "Il est recommandé de filtrer l'eau avant consommation. " +
-                "Consultez un professionnel pour une analyse complète."
-            }
-            QualityLevel.Mauvaise -> {
-                "⚠️ ATTENTION : L'eau présente des signes visuels de mauvaise qualité. " +
-                "Ne buvez PAS cette eau sans traitement préalable. " +
-                "Filtrez, bouillez ou utilisez un système de purification. " +
-                "Consultez immédiatement un professionnel pour une analyse de laboratoire."
+        } else {
+            // Fallback en anglais si pas de Context
+            when (quality) {
+                QualityLevel.Bonne -> {
+                    "The water appears to be of good visual quality. " +
+                    "However, this estimation does not replace a professional laboratory analysis. " +
+                    "If in doubt, have the water analyzed by a professional."
+                }
+                QualityLevel.Moyenne -> {
+                    val issues = mutableListOf<String>()
+                    if (turbidity > 30) issues.add("moderate turbidity")
+                    if (hueShift > 30) issues.add("abnormal color")
+                    if (opacity > 30) issues.add("high opacity")
+                    
+                    "The water shows signs of average quality. " +
+                    "Detected: ${issues.joinToString(", ")}. " +
+                    "It is recommended to filter the water before consumption. " +
+                    "Consult a professional for a complete analysis."
+                }
+                QualityLevel.Mauvaise -> {
+                    "⚠️ WARNING: The water shows visual signs of poor quality. " +
+                    "Do NOT drink this water without prior treatment. " +
+                    "Filter, boil or use a purification system. " +
+                    "Consult a professional immediately for a laboratory analysis."
+                }
             }
         }
     }

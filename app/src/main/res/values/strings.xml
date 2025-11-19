@@ -92,4 +92,47 @@
     <string name="invalid_weight">Invalid weight</string>
     <string name="invalid_goal">Invalid goal</string>
     <string name="no_data_available">No data available</string>
+    
+    <!-- Water Quality Analysis -->
+    <string name="water_quality_analysis">Water Quality Analysis</string>
+    <string name="photo_count">%1$d/%2$d</string>
+    <string name="place_water_glass_center">Place the water glass in the center of the screen</string>
+    <string name="capture_photo">📷 Capture</string>
+    <string name="analyze">Analyze</string>
+    <string name="calibrate">Calibrate</string>
+    <string name="quality">Quality</string>
+    <string name="confidence">Confidence: %1$d%%</string>
+    <string name="measures">📊 Measures</string>
+    <string name="turbidity">Turbidity</string>
+    <string name="hue">Hue</string>
+    <string name="opacity">Opacity</string>
+    <string name="particles">Particles</string>
+    <string name="color_histogram">📈 Color Histogram</string>
+    <string name="advice">💡 Advice</string>
+    <string name="warning">⚠️ Warning</string>
+    <string name="warning_message">This estimation is based solely on visual analysis. It does not replace a professional laboratory analysis. Invisible chemical contaminants and pathogens cannot be detected by this method.</string>
+    <string name="analyzing">Analyzing...</string>
+    <string name="camera_permission_required">Camera permission required to use this feature</string>
+    <string name="camera_init_error">Error initializing camera</string>
+    <string name="photo_captured">Photo %1$d/%2$d captured</string>
+    <string name="photos_captured_analyze">%1$d photo(s) captured. Click Analyze.</string>
+    <string name="max_photos_reached">Maximum of %1$d photos reached. Click Analyze to see results.</string>
+    <string name="no_images_to_analyze">No images to analyze</string>
+    <string name="calibration_instruction">Place a white card or a glass of clear water in front of the camera, then capture a photo</string>
+    <string name="calibration_success">Calibration completed successfully</string>
+    <string name="calibration_error">Error during calibration: %1$s</string>
+    <string name="capture_error">Error during capture: %1$s</string>
+    <string name="quality_good">Good</string>
+    <string name="quality_average">Average</string>
+    <string name="quality_poor">Poor</string>
+    <string name="max_reached_analyze">Maximum reached. Click Analyze</string>
+    
+    <!-- Advice messages -->
+    <string name="advice_good">The water appears to be of good visual quality. However, this estimation does not replace a professional laboratory analysis. If in doubt, have the water analyzed by a professional.</string>
+    <string name="advice_average">The water shows signs of average quality. Detected: %1$s. It is recommended to filter the water before consumption. Consult a professional for a complete analysis.</string>
+    <string name="advice_poor">⚠️ WARNING: The water shows visual signs of poor quality. Do NOT drink this water without prior treatment. Filter, boil or use a purification system. Consult a professional immediately for a laboratory analysis.</string>
+    <string name="turbidity_moderate">moderate turbidity</string>
+    <string name="abnormal_color">abnormal color</string>
+    <string name="high_opacity">high opacity</string>
+    <string name="water_quality_check">Check your water quality with the camera</string>
 </resources>

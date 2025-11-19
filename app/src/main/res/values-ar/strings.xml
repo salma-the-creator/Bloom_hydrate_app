@@ -80,5 +80,48 @@
     <string name="recommended_videos">الفيديوهات الموصى بها</string>
     <string name="logout">تسجيل الخروج</string>
     <string name="logout_description">تسجيل الخروج من حسابك</string>
+    
+    <!-- تحليل جودة الماء -->
+    <string name="water_quality_analysis">تحليل جودة الماء</string>
+    <string name="photo_count">%1$d/%2$d</string>
+    <string name="place_water_glass_center">ضع كوب الماء في وسط الشاشة</string>
+    <string name="capture_photo">📷 التقاط</string>
+    <string name="analyze">تحليل</string>
+    <string name="calibrate">معايرة</string>
+    <string name="quality">الجودة</string>
+    <string name="confidence">الثقة: %1$d%%</string>
+    <string name="measures">📊 القياسات</string>
+    <string name="turbidity">العكارة</string>
+    <string name="hue">اللون</string>
+    <string name="opacity">العتامة</string>
+    <string name="particles">الجسيمات</string>
+    <string name="color_histogram">📈 الرسم البياني للألوان</string>
+    <string name="advice">💡 النصائح</string>
+    <string name="warning">⚠️ تحذير</string>
+    <string name="warning_message">هذا التقدير يعتمد فقط على التحليل البصري. لا يحل محل تحليل مختبر احترافي. لا يمكن اكتشاف الملوثات الكيميائية ومسببات الأمراض غير المرئية بهذه الطريقة.</string>
+    <string name="analyzing">جارٍ التحليل...</string>
+    <string name="camera_permission_required">إذن الكاميرا مطلوب لاستخدام هذه الميزة</string>
+    <string name="camera_init_error">خطأ في تهيئة الكاميرا</string>
+    <string name="photo_captured">تم التقاط الصورة %1$d/%2$d</string>
+    <string name="photos_captured_analyze">تم التقاط %1$d صورة. انقر على تحليل.</string>
+    <string name="max_photos_reached">تم الوصول إلى الحد الأقصى من %1$d صور. انقر على تحليل لرؤية النتائج.</string>
+    <string name="no_images_to_analyze">لا توجد صور للتحليل</string>
+    <string name="calibration_instruction">ضع بطاقة بيضاء أو كوب ماء صافٍ أمام الكاميرا، ثم التقط صورة</string>
+    <string name="calibration_success">تمت المعايرة بنجاح</string>
+    <string name="calibration_error">خطأ أثناء المعايرة: %1$s</string>
+    <string name="capture_error">خطأ أثناء الالتقاط: %1$s</string>
+    <string name="quality_good">جيدة</string>
+    <string name="quality_average">متوسطة</string>
+    <string name="quality_poor">سيئة</string>
+    <string name="max_reached_analyze">تم الوصول إلى الحد الأقصى. انقر على تحليل</string>
+    
+    <!-- رسائل النصائح -->
+    <string name="advice_good">يبدو أن الماء ذو جودة بصرية جيدة. ومع ذلك، هذا التقدير لا يحل محل تحليل مختبر احترافي. في حالة الشك، قم بتحليل الماء من قبل محترف.</string>
+    <string name="advice_average">يظهر الماء علامات على جودة متوسطة. تم اكتشاف: %1$s. يُنصح بتصفية الماء قبل الاستهلاك. استشر محترفاً لإجراء تحليل كامل.</string>
+    <string name="advice_poor">⚠️ تحذير: يظهر الماء علامات بصرية على جودة سيئة. لا تشرب هذا الماء دون معالجة مسبقة. قم بالتصفية أو الغليان أو استخدم نظام تنقية. استشر محترفاً فوراً لإجراء تحليل مختبر.</string>
+    <string name="turbidity_moderate">عكارة معتدلة</string>
+    <string name="abnormal_color">لون غير طبيعي</string>
+    <string name="high_opacity">عتامة عالية</string>
+    <string name="water_quality_check">تحقق من جودة الماء باستخدام الكاميرا</string>
 </resources>
 

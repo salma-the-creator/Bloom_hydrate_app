@@ -80,5 +80,48 @@
     <string name="recommended_videos">Vidéos Recommandées</string>
     <string name="logout">Déconnexion</string>
     <string name="logout_description">Se déconnecter de votre compte</string>
+    
+    <!-- Analyse de Qualité d'Eau -->
+    <string name="water_quality_analysis">Analyse de Qualité d\'Eau</string>
+    <string name="photo_count">%1$d/%2$d</string>
+    <string name="place_water_glass_center">Placez le verre d\'eau au centre de l\'écran</string>
+    <string name="capture_photo">📷 Capturer</string>
+    <string name="analyze">Analyser</string>
+    <string name="calibrate">Calibrer</string>
+    <string name="quality">Qualité</string>
+    <string name="confidence">Confiance: %1$d%%</string>
+    <string name="measures">📊 Mesures</string>
+    <string name="turbidity">Turbidité</string>
+    <string name="hue">Teinte</string>
+    <string name="opacity">Opacité</string>
+    <string name="particles">Particules</string>
+    <string name="color_histogram">📈 Histogramme couleur</string>
+    <string name="advice">💡 Conseils</string>
+    <string name="warning">⚠️ Avertissement</string>
+    <string name="warning_message">Cette estimation est basée uniquement sur l\'analyse visuelle. Elle ne remplace pas une analyse de laboratoire professionnelle. Les contaminants chimiques et pathogènes invisibles ne peuvent pas être détectés par cette méthode.</string>
+    <string name="analyzing">Analyse en cours...</string>
+    <string name="camera_permission_required">Permission caméra requise pour utiliser cette fonctionnalité</string>
+    <string name="camera_init_error">Erreur lors de l\'initialisation de la caméra</string>
+    <string name="photo_captured">Photo %1$d/%2$d capturée</string>
+    <string name="photos_captured_analyze">%1$d photo(s) capturée(s). Cliquez sur Analyser.</string>
+    <string name="max_photos_reached">Maximum de %1$d photos atteint. Cliquez sur Analyser pour voir les résultats.</string>
+    <string name="no_images_to_analyze">Aucune image à analyser</string>
+    <string name="calibration_instruction">Placez une carte blanche ou un verre d\'eau claire devant la caméra, puis capturez une photo</string>
+    <string name="calibration_success">Calibration effectuée avec succès</string>
+    <string name="calibration_error">Erreur lors de la calibration: %1$s</string>
+    <string name="capture_error">Erreur lors de la capture: %1$s</string>
+    <string name="quality_good">Bonne</string>
+    <string name="quality_average">Moyenne</string>
+    <string name="quality_poor">Mauvaise</string>
+    <string name="max_reached_analyze">Maximum atteint. Cliquez sur Analyser</string>
+    
+    <!-- Messages de conseil -->
+    <string name="advice_good">L\'eau semble de bonne qualité visuellement. Cependant, cette estimation ne remplace pas une analyse de laboratoire. En cas de doute, faites analyser l\'eau par un professionnel.</string>
+    <string name="advice_average">L\'eau présente des signes de qualité moyenne. Détecté: %1$s. Il est recommandé de filtrer l\'eau avant consommation. Consultez un professionnel pour une analyse complète.</string>
+    <string name="advice_poor">⚠️ ATTENTION : L\'eau présente des signes visuels de mauvaise qualité. Ne buvez PAS cette eau sans traitement préalable. Filtrez, bouillez ou utilisez un système de purification. Consultez immédiatement un professionnel pour une analyse de laboratoire.</string>
+    <string name="turbidity_moderate">turbidité modérée</string>
+    <string name="abnormal_color">couleur anormale</string>
+    <string name="high_opacity">opacité élevée</string>
+    <string name="water_quality_check">Vérifiez la qualité de votre eau avec la caméra</string>
 </resources>
 
